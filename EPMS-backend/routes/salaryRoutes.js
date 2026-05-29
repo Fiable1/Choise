@@ -1,0 +1,15 @@
+const express = require('express');
+const { createSalary, getSalaries, updateSalary, deleteSalary, getDashboardStats, getReport } = require('../controllers/salaryController');
+const { generatePayrollReport, generateEmployeeReport, generateDepartmentReport } = require('../services/reportService');
+const auth = require('../middleware/auth');
+const router = express.Router();
+router.get('/dashboard', auth, getDashboardStats);
+router.get('/reports', auth, getReport);
+router.post('/', auth, createSalary);
+router.get('/', auth, getSalaries);
+router.put('/:id', auth, updateSalary);
+router.delete('/:id', auth, deleteSalary);
+router.get('/reports/pdf/payroll', auth, async (req, res) => { try { await generatePayrollReport(res); } catch (e) { res.status(500).json({ message: e.message }); } });
+router.get('/reports/pdf/employees', auth, async (req, res) => { try { await generateEmployeeReport(res); } catch (e) { res.status(500).json({ message: e.message }); } });
+router.get('/reports/pdf/departments', auth, async (req, res) => { try { await generateDepartmentReport(res); } catch (e) { res.status(500).json({ message: e.message }); } });
+module.exports = router;

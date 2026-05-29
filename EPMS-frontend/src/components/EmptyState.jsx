@@ -1,0 +1,1 @@
+export default function EmptyState({ icon = '📦', title, message, action }) { return (<div className="text-center py-12"><span className="text-5xl">{icon}</span><h3 className="mt-4 text-lg font-medium text-gray-900">{title}</h3><p className="mt-2 text-sm text-gray-500">{message}</p>{action && <div className="mt-6">{action}</div>}</div>); }

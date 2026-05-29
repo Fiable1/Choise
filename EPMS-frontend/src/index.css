@@ -1,0 +1,6 @@
+@import "tailwindcss";
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+::-webkit-scrollbar { width: 6px; }
+input:focus, select:focus { outline: none; }
+table { border-collapse: collapse; }
